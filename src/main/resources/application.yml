@@ -1,0 +1,16 @@
+server:
+  port: 7899
+
+spring:
+  main:
+    banner-mode: off
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gpt-oss:20b
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.chat.metadata.ChatResponseMetadata: OFF
