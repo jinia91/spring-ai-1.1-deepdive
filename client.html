@@ -103,7 +103,9 @@
       border:1px solid var(--border);
       border-radius:14px;
       box-shadow:0 6px 14px rgba(0,0,0,.18);
-      white-space:pre-wrap; word-wrap:break-word; overflow-wrap:anywhere;
+      white-space: pre-wrap;
+      word-break: keep-all;        /* prevent per-character vertical wrapping on Korean */
+      overflow-wrap: break-word;   /* still break long Latin words/URLs safely */
     }
     .bubble p{ margin:0 0 0.6em }
     .bubble a{ color:var(--brand); text-decoration:none; border-bottom:1px dashed rgba(106,162,255,.6) }

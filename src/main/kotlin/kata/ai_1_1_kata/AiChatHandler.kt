@@ -22,18 +22,27 @@ internal class AiChatHandler(
     @MessageMapping("/ask")
     fun handleMessage(
         @Payload chatMessage: ChatMessage,
-        principal: Principal
     ) {
         val reply: Flux<String> = chatClient.prompt(chatMessage.message)
             .stream()
             .content()
 
-        reply.subscribe { chunk ->
-            messagingTemplate.convertAndSendToUser(
-                principal.name,
-                "/reply",
-                chunk
-            )
-        }
+        reply.subscribe(
+            { chunk ->
+                messagingTemplate.convertAndSendToUser(
+                    chatMessage.sessionId,
+                    "/reply",
+                    chunk
+                )
+            },
+            {},
+            {
+                messagingTemplate.convertAndSendToUser(
+                    chatMessage.sessionId,
+                    "/reply",
+                    "[DONE]"
+                )
+            }
+        )
     }
 }

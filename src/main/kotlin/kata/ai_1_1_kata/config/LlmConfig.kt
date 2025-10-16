@@ -1,5 +1,6 @@
 package kata.ai_1_1_kata.config
 
+import kata.ai_1_1_kata.ReReadingAdvisor
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor
@@ -27,7 +28,8 @@ class LlmChatClientConfig(
         return chatBuilder
             .defaultAdvisors(
                 MessageChatMemoryAdvisor.builder(MessageWindowChatMemory.builder().build()).build(),
-                SimpleLoggerAdvisor()
+                SimpleLoggerAdvisor(),
+                ReReadingAdvisor()
             )
             .build()
     }
