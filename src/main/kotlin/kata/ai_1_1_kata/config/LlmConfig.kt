@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.jdbc.core.JdbcTemplate
 import javax.sql.DataSource
+import kata.ai_1_1_kata.DefaultToolBox
 import org.springframework.ai.ollama.api.OllamaApi
 
 
@@ -55,6 +56,7 @@ class JdbcChatConfig(
 class LlmChatClientConfig(
     private val chatBuilder: ChatClient.Builder,
     private val chatMemory: ChatMemory,
+    private val toolBox: DefaultToolBox
 ) {
     @Bean
     fun chatClient(): ChatClient {
@@ -64,6 +66,7 @@ class LlmChatClientConfig(
                 SimpleLoggerAdvisor(),
                 ReReadingAdvisor()
             )
+            .defaultTools(toolBox)
             .build()
     }
 }
