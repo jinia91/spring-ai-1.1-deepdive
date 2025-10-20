@@ -1,7 +1,6 @@
 package kata.ai_1_1_kata
 
 import org.springframework.ai.chat.client.ChatClient
-import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor
 import org.springframework.ai.chat.memory.ChatMemory
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor
 import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter
@@ -32,11 +31,11 @@ internal class AiChatHandler(
     ) {
         val sessionId = chatMessage.sessionId
         val retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
-//            .queryTransformers(
-//                RewriteQueryTransformer.builder()
-//                    .chatClientBuilder(chatBuilder.build().mutate())
-//                    .build()
-//            )
+            .queryTransformers(
+                RewriteQueryTransformer.builder()
+                    .chatClientBuilder(chatBuilder.build().mutate())
+                    .build()
+            )
             .documentRetriever(
                 VectorStoreDocumentRetriever.builder()
                     .similarityThreshold(0.50)
