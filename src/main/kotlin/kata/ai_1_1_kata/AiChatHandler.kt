@@ -1,6 +1,5 @@
 package kata.ai_1_1_kata
 
-import java.security.Principal
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.messaging.handler.annotation.MessageMapping
 import org.springframework.messaging.handler.annotation.Payload
