@@ -1,6 +1,8 @@
 server:
   port: 7899
 
+
+
 spring:
   main:
     banner-mode: off
@@ -9,7 +11,20 @@ spring:
       base-url: http://localhost:11434
       chat:
         model: gpt-oss:20b
-
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            schema: classpath:org/springframework/ai/chat/memory/repository/jdbc/schema-@@platform@@.sql
+  datasource:
+    url: jdbc:mysql://localhost:3310/ai
+    username: root
+    password:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
 logging:
   level:
     org.springframework.ai: DEBUG
