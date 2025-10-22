@@ -1,4 +1,4 @@
-package kata.ai_1_1_kata
+package kata.ai_1_1_kata.llm
 
 import java.util.Map
 import org.springframework.ai.chat.client.ChatClientRequest

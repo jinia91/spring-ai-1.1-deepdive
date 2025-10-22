@@ -1,9 +1,9 @@
-package kata.ai_1_1_kata.config
+package kata.ai_1_1_kata.llm.config
 
 import io.modelcontextprotocol.client.McpSyncClient
 import javax.sql.DataSource
-import kata.ai_1_1_kata.DefaultToolBox
-import kata.ai_1_1_kata.ReReadingAdvisor
+import kata.ai_1_1_kata.llm.DefaultToolBox
+import kata.ai_1_1_kata.llm.ReReadingAdvisor
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor

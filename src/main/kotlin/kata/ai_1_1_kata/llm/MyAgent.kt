@@ -1,4 +1,4 @@
-package kata.ai_1_1_kata
+package kata.ai_1_1_kata.llm
 
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.memory.ChatMemory

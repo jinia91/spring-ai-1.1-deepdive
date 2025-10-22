@@ -1,4 +1,4 @@
-package kata.ai_1_1_kata.config
+package kata.ai_1_1_kata.llm.config
 
 import java.security.Principal
 import org.springframework.context.annotation.Configuration
