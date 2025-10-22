@@ -16,8 +16,18 @@ spring:
         model: gpt-oss:20b
       embedding:
         model: bona/bge-m3-korean
+    vertex:
+      ai:
+        gemini:
+          project-id: elite-hold-468808-n3
+          location: us-central1
+          chat:
+            options:
+              model: gemini-2.0-flash
 
     chat:
+      client:
+        enabled: false
       memory:
         repository:
           jdbc:

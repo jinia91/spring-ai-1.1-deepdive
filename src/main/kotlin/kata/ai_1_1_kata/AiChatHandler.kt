@@ -15,9 +15,7 @@ import org.springframework.stereotype.Controller
 @Controller
 internal class AiChatHandler(
     private val messagingTemplate: SimpMessagingTemplate,
-    private val chatClient: ChatClient,
-    private val vectorStore: VectorStore,
-    private val chatBuilder: ChatClient.Builder,
+    private val myAgent: MyAgent
     ) {
 
     data class ChatMessage(
@@ -30,33 +28,7 @@ internal class AiChatHandler(
         @Payload chatMessage: ChatMessage,
     ) {
         val sessionId = chatMessage.sessionId
-        val retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
-            .queryTransformers(
-                RewriteQueryTransformer.builder()
-                    .chatClientBuilder(chatBuilder.build().mutate())
-                    .build()
-            )
-            .documentRetriever(
-                VectorStoreDocumentRetriever.builder()
-                    .similarityThreshold(0.50)
-                    .vectorStore(vectorStore)
-                    .build()
-            )
-            .queryAugmenter(
-                ContextualQueryAugmenter.builder()
-                    .allowEmptyContext(true)
-                    .build())
-            .build()
-
-        val reply = chatClient.prompt(chatMessage.message)
-            .advisors {
-                it.param(ChatMemory.CONVERSATION_ID, sessionId)
-            }
-            .advisors(retrievalAugmentationAdvisor)
-            .stream()
-            .content()
-
-        reply.subscribe(
+        myAgent.chat(chatMessage.message, sessionId).subscribe(
             { chunk ->
                 messagingTemplate.convertAndSendToUser(
                     chatMessage.sessionId,
