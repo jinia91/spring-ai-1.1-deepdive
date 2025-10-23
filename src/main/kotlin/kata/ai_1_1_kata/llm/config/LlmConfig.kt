@@ -1,6 +1,7 @@
 package kata.ai_1_1_kata.llm.config
 
 import io.modelcontextprotocol.client.McpSyncClient
+import java.util.function.Supplier
 import javax.sql.DataSource
 import kata.ai_1_1_kata.llm.DefaultToolBox
 import kata.ai_1_1_kata.llm.ReReadingAdvisor
@@ -14,6 +15,8 @@ import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryReposito
 import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryRepositoryDialect
 import org.springframework.ai.chat.prompt.ChatOptions
 import org.springframework.ai.mcp.SyncMcpToolCallbackProvider
+import org.springframework.ai.model.ollama.autoconfigure.OllamaConnectionDetails
+import org.springframework.ai.model.ollama.autoconfigure.OllamaConnectionProperties
 import org.springframework.ai.ollama.OllamaChatModel
 import org.springframework.ai.ollama.api.OllamaApi
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor
@@ -21,9 +24,16 @@ import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugment
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever
 import org.springframework.ai.vectorstore.VectorStore
 import org.springframework.ai.vertexai.gemini.VertexAiGeminiChatModel
+import org.springframework.beans.factory.ObjectProvider
+import org.springframework.boot.autoconfigure.AutoConfiguration
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.web.client.ResponseErrorHandler
+import org.springframework.web.client.RestClient
+import org.springframework.web.reactive.function.client.WebClient
 
 
 @Configuration
